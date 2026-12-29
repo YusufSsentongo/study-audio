@@ -1,4 +1,4 @@
-const VERSION = 'stillread-v1';
+const VERSION = 'stillread-v2';
 const BASE = new URL('./', self.registration.scope);
 const CORE = ['index.html','app.js','style.css','manifest.webmanifest'];
 const OPTIONAL_VENDOR = ['vendor/mespeak.js','vendor/mespeak_config.json','vendor/en-us.json'];
@@ -7,15 +7,15 @@ const urlFor = path => new URL(path, BASE).href;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    await cache.addAll(CORE.map(urlFor));
-    await cache.addAll(OPTIONAL_VENDOR.map(urlFor));
+    await cache.addAll(CORE.map(p => new Request(urlFor(p), {cache: "reload"})));
+    await cache.addAll(OPTIONAL_VENDOR.map(p => new Request(urlFor(p), {cache: "reload"})));
     await self.skipWaiting();
   })());
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith(VERSION + '-') && key !== cacheName).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key.startsWith('stillread-') && key !== cacheName).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
