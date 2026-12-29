@@ -1,0 +1,1 @@
+Bundled meSpeak and eSpeak are distributed under GPL v3 or later; see LICENSE. meSpeak by Norbert Landsteiner: https://www.masswerk.at/mespeak/.
