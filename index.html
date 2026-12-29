@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="A private, offline reader for your text and audio.">
+  <title>Stillread — listen to your words</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEnklEQVR42u3cMW4TQRSA4WRliShlilyEDimH4BgpOUlKjsEhkOi4CAUdSVAoKEBWSDbEO7Oznvfm+2sLvPaXN7PetU9/3D2cSKVNXgIBJIAEkACSABJAAkgASQAJIAEkgCSABJAAEkASQAJIAAkgASQVtAv6vK8+fM/3Zny+uQj3nE+jfC8spZgEnnoHNKCbWJI6BcRNFEndAUInFqOOAKETkVEXgNCJy2iiJ3RHf/UmehgKuYShk2M5m+gxioIBoifTazvRw1AYQPTke50nehgKAIierIYmehjqGhA9uQ25pVVVtf0kesvx8/XjZdy34e31t6b/frsPqRsC2kxPaDqbMWpkaKKnn5oeS6N3ZPKKO6LuAG0zfvLpaX1cLd4XZ2HqDJDxM9QQMoHUEyCfO/ffuu+RCSSAlAOQ9WvAVcwEEkBKAMj6NeYqZgIJIAEkgBSy87Pd+dnuyIDsoIPuo/d0ig2ZQEN3e//r8SgCSLWGljICSP8YWjqKANJfQ2XLGUCq2hIBpCpDAKnKEECqMgSQqgwBpENP7wEavYKvm+0NvTSEABpLz9ePl8XfWpw1BJBRVLUZAmiU3l5/e/z7Q8WGABqdUaWhJ0MIoKEN1dxKBhBDywzNDiGAGDo5/i2tGsTQ8yG0S/8yffrys6vn8/7dm36ezO39r8pt0ETP4E/p1c+a//94S1jOyj5uLphGyQF1tV5s9pSWXrU45KLpS+XfA3VoaONRdMgP4O83Q+dnu1c9PX6wJSzn6VXxJ86WMM2cpS8y5Gs9mjG07k5o/2CARjHUaCEDyLn9zFzxxUIVLmQmkKqGEEDaaAj9We8AUtU2CCCnY1W5nWPrkl1acTuHpwSQABpnvUi2hLmdQyaQABJAAkh5239+uO5lDYD0T/srGAfeXwbQWONndWoAjdXql+UBMn4A0krjZ+kGCCAnX7W5nWOd+rxg0u7rYPsHu50j2H9UpqfdF8TyTyC7Zt/KCLCydHvN/0A9i7bPjx/sdo6cZ1sH/ihHwe7HWZgz9nV2PwBp8eL1/PEA0WMTreqTtbLxAxA9hVsfE4iexXpmd0sA0WMPpCI9i071XzpZcyljRDrFekwgVel5vuQBNBaaJz8hvajZDRNABk/J1gcgVW19AFLV1gcgraAHIFXpWQ3Q55sLr3u4Zt+1RXpMIFXpOfFJtGZPuHyxUFvoMYFUsmw1mUD20RF30JV6LGGjt0dTfGOQJYyhqnvK1pxAVrFY69cqWcIEkNIAsooNtX4FnkBNf7LE0R0TkCE0zviJvQfKOoRiHdcUgvk4hpoeUYv3ZfKKO5aaTn/cPTT6p68+fN/ySJr+nHYCOo2WhYaAtjek7TcVU9DnrU7eBZ9Eq29AhlDi8bPRBGIoq57tljCGUurZdA/EUD49W2+iGcr3Ok+Jj42ehIAYSvbaToMcJz2Nansp49Vc64j+BzkNe+T0ZADEUPRX78hLmOUs+h9eR4AwijizuwOEUazlvlNAJEXZJvYOaGRJIU4vwgAawVPEE9KogNRJbmkVQAJIAAkgCSABJIAEkASQABJAAkgCSAAJIAEkASSABJAA0rD9BgZSKy1gCcTNAAAAAElFTkSuQmCC" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="./" aria-label="Stillread home"><span class="brand-mark">s</span><span>stillread</span></a>
+      <div class="side-label">YOUR LIBRARY</div>
+      <button class="nav-item active" id="libraryNav"><span class="nav-icon">▤</span> All texts <span id="libraryCount" class="nav-count">0</span></button>
+      <div class="playlist-head"><span class="side-label">PLAYLISTS</span><button id="newPlaylistBtn" class="icon-button small" title="Create playlist" aria-label="Create playlist">＋</button></div>
+      <div id="playlistList" class="playlist-list"></div>
+      <div class="sidebar-bottom"><div class="privacy-dot"></div><span>Your library stays on this device</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuToggle" class="icon-button menu-toggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Library <span>/</span> <strong id="crumbCurrent">All texts</strong></div>
+        <div class="top-actions"><span class="offline-indicator"><i></i> Offline ready</span><button id="installBtn" class="install-button hidden">Install app</button></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><p class="eyebrow">A QUIETER WAY TO READ</p><h1 id="pageTitle">Your library</h1><p class="subheading">Turn your texts into a listening moment.</p></div>
+        <div class="add-actions"><button class="secondary-button write-button" id="writeBtn">Write text</button><button class="primary-button" id="importBtn"><span>＋</span> Import .txt</button></div>
+        <input type="file" id="fileInput" accept=".txt,text/plain" multiple hidden>
+      </section>
+
+      <section id="engineNotice" class="engine-notice hidden" role="status"></section>
+
+      <section class="library-section">
+        <div class="section-heading"><div><h2 id="sectionTitle">All texts</h2><span id="sectionMeta" class="muted">Your saved reading, all in one place.</span></div><div class="sort-wrap"><label for="sortSelect">Sort</label><select id="sortSelect"><option value="recent">Recently added</option><option value="title">Title A–Z</option><option value="longest">Longest</option></select></div></div>
+        <div id="emptyState" class="empty-state"><div class="empty-art"><span class="paper paper-back"></span><span class="paper paper-front"><i></i><i></i><i></i></span><span class="sound-wave">)))</span></div><h3>A little space for your words</h3><p>Add a plain text file or write something new. Your documents are saved privately in this browser.</p><div class="empty-actions"><button class="primary-button" id="emptyImportBtn">＋ Import a .txt file</button><button class="secondary-button" id="emptyWriteBtn">Write a text</button></div></div>
+        <div id="documentGrid" class="document-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <section class="player" aria-label="Audio player">
+    <div class="now-playing"><div class="cover-icon">▤</div><div class="track-info"><strong id="playerTitle">Choose a text to begin</strong><span id="playerStatus">Your words, at your pace</span></div><button id="playerEditBtn" class="icon-button player-edit" title="Edit text" aria-label="Edit current text">✎</button></div>
+    <div class="transport"><div class="transport-buttons"><button id="skipBackBtn" class="transport-icon" title="Back 15 seconds" aria-label="Back 15 seconds">↶<small>15</small></button><button id="playBtn" class="play-button" title="Play" aria-label="Play">▶</button><button id="skipForwardBtn" class="transport-icon" title="Forward 15 seconds" aria-label="Forward 15 seconds">↷<small>15</small></button></div><div class="timeline"><span id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Seek through text"><span id="totalTime">0:00</span></div></div>
+    <div class="player-settings"><label class="setting"><span>Speed</span><select id="speedSelect" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label><label class="setting pitch-setting"><span>Pitch</span><select id="pitchSelect" aria-label="Voice pitch"><option value="0.8">Low</option><option value="1" selected>Natural</option><option value="1.2">High</option></select></label><button id="exportBtn" class="export-button" title="Export this text as WAV audio">⇩ <span>Export WAV</span></button></div>
+  </section>
+
+  <dialog id="editorDialog" class="modal editor-modal"><form method="dialog" id="editorForm"><div class="modal-head"><div><p class="eyebrow">YOUR WORDS, YOUR WAY</p><h2 id="editorHeading">Add a text</h2></div><button class="icon-button close-modal" value="cancel" aria-label="Close">×</button></div><label class="field-label" for="titleInput">Title</label><input id="titleInput" class="text-field" maxlength="160" placeholder="A title for this text"><label class="field-label" for="bodyInput">Text</label><textarea id="bodyInput" class="body-field" placeholder="Paste or write your text here…" spellcheck="true"></textarea><div class="editor-foot"><span id="editorWords" class="muted">0 words</span><div><button class="secondary-button" value="cancel">Cancel</button><button id="saveTextBtn" class="primary-button" value="save">Save text</button></div></div></form></dialog>
+  <dialog id="playlistDialog" class="modal small-modal"><form method="dialog" id="playlistForm"><div class="modal-head"><div><p class="eyebrow">KEEP IT TOGETHER</p><h2>New playlist</h2></div><button class="icon-button close-modal" value="cancel" aria-label="Close">×</button></div><label class="field-label" for="playlistNameInput">Playlist name</label><input id="playlistNameInput" class="text-field" maxlength="60" placeholder="For a walk, a class…"><div class="modal-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" value="save">Create playlist</button></div></form></dialog>
+  <dialog id="playlistPickDialog" class="modal small-modal"><form method="dialog" id="playlistPickForm"><div class="modal-head"><div><p class="eyebrow">YOUR PLAYLISTS</p><h2>Add to playlist</h2></div><button class="icon-button close-modal" value="cancel" aria-label="Close">×</button></div><div id="playlistChoices" class="playlist-choices"></div><div class="modal-actions"><button class="secondary-button" value="cancel">Done</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./vendor/mespeak.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
